@@ -9,8 +9,8 @@ export const theme = createTheme({
       main: '#57836c',
     },
     background: {
-      default: '#f4f5ef',
-      paper: '#fbfcf7',
+      default: '#f0f3f8',
+      paper: '#f8faff',
     },
     text: {
       primary: '#202b25',
@@ -18,13 +18,13 @@ export const theme = createTheme({
     },
   },
   typography: {
-    fontFamily: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    fontFamily: '"Space Grotesk", ui-sans-serif, system-ui, sans-serif',
     h1: {
-      fontFamily: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+      fontFamily: '"Space Grotesk", ui-sans-serif, system-ui, sans-serif',
       fontSize: '2.5rem',
       fontWeight: 300,
       lineHeight: 1,
-      letterSpacing: 0,
+      letterSpacing: '0.02em',
     },
   },
 });

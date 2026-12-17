@@ -1,33 +1,20 @@
 import Box from '@mui/material/Box';
 import ArtworkBubble from './ArtworkBubble';
+import ArtworkPreview from './ArtworkPreview';
 import CategoryBubble from './CategoryBubble';
 import FloatingField, { type FloatingFieldItem } from './FloatingField';
+import SnakeLinesBackground from './SnakeLinesBackground';
 import TopBar from './TopBar';
 import { sections } from '../data/bubbles';
-import type { BubbleData } from '../types/bubble';
 import useArtworkSelection from '../hooks/useArtworkSelection';
-import useBubbleVisibilityCycle from '../hooks/useBubbleVisibilityCycle';
 import useCategoryNavigation from '../hooks/useCategoryNavigation';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import '../styles/BubbleScene.css';
 
-const bubbleHandoffDuration = 3000;
-
 export default function Home() {
   const isMotionReduced = usePrefersReducedMotion();
-  const { activeSection, activeSectionIndex, burstingSectionIndex, openSection, returnToCategories } = useCategoryNavigation(isMotionReduced);
-  const { activePointerArtworkRef, clearSelection, selectedArtwork, selectedArtworkRef, setActivePointerArtwork, toggleArtwork } = useArtworkSelection();
-  const cycleBubbleIds = activeSection
-    ? activeSection.bubbles.map((bubble) => `artwork:${bubble.mediaFile}`)
-    : sections.map((section) => `category:${section.title}`);
-  const { hiddenBubbleId } = useBubbleVisibilityCycle({
-    viewKey: activeSection ? `artworks:${activeSection.title}` : 'categories',
-    bubbleIdsSignature: cycleBubbleIds.join('\u0000'),
-    handoffDuration: bubbleHandoffDuration,
-    isMotionReduced,
-    selectedArtworkRef,
-    activePointerArtworkRef,
-  });
+  const { activeSection, burstingSectionIndex, openSection, returnToCategories } = useCategoryNavigation(isMotionReduced);
+  const { clearSelection, selectedArtwork, toggleArtwork } = useArtworkSelection();
 
   const returnToMenu = () => {
     returnToCategories();
@@ -35,30 +22,10 @@ export default function Home() {
   };
 
   const floatingItems: FloatingFieldItem[] = activeSection
-    ? [
-      {
-        id: `category:${activeSection.title}`,
-        kind: 'category',
-        anchor: 'left',
-        isExpanded: selectedArtwork !== null,
-        role: 'listitem',
-        content: (
-          <CategoryBubble
-            title={activeSection.title}
-            mediaFile={activeSection.coverMediaFile ?? activeSection.bubbles[0].mediaFile}
-            mode="parent"
-            onClick={returnToMenu}
-          />
-        ),
-      },
-      ...activeSection.bubbles.map((bubble) => {
-        const id = `artwork:${bubble.mediaFile}`;
-        return {
-        id,
+    ? activeSection.bubbles.map((bubble) => ({
+        id: `artwork:${bubble.mediaFile}`,
         kind: 'artwork' as const,
         role: 'listitem' as const,
-        isVisible: isMotionReduced || id !== hiddenBubbleId,
-        isExpanded: selectedArtwork === bubble.mediaFile,
         content: (
           <ArtworkBubble
             {...bubble}
@@ -66,17 +33,14 @@ export default function Home() {
             onSelect={() => toggleArtwork(bubble.mediaFile)}
           />
         ),
-      };}),
-    ]
+      }))
     : sections.map((section, sectionIndex) => ({
       id: `category:${section.title}`,
       kind: 'category' as const,
-      isVisible: isMotionReduced || `category:${section.title}` !== hiddenBubbleId,
       content: (
         <CategoryBubble
           title={section.title}
-          mediaFile={section.coverMediaFile ?? section.bubbles[0].mediaFile}
-          mode="menu"
+          mediaFile={section.coverThumbnailFile ?? section.coverMediaFile ?? section.bubbles[0].thumbnailFile ?? section.bubbles[0].mediaFile}
           isBursting={burstingSectionIndex === sectionIndex}
           onClick={() => openSection(sectionIndex)}
         />
@@ -85,8 +49,16 @@ export default function Home() {
 
   return (
     <Box component="main" className="home-shell">
-      <TopBar title="TOUT-EN-ART" />
-      <Box className="gallery-scene">
+      <SnakeLinesBackground isMotionReduced={isMotionReduced} />
+      <TopBar
+        title="TOUT-EN-ART"
+        activeSectionTitle={activeSection?.title}
+        onHomeClick={returnToMenu}
+      />
+      <Box
+        className={`gallery-scene${selectedArtwork !== null ? ' gallery-scene--preview-open' : ''}`}
+        aria-hidden={selectedArtwork !== null}
+      >
         <Box
           component="section"
           className={`field-stage${activeSection ? ' field-stage--artworks' : ''}`}
@@ -99,10 +71,14 @@ export default function Home() {
             isMotionReduced={isMotionReduced}
             className={activeSection ? 'artwork-field' : 'category-field'}
             role={activeSection ? 'list' : 'region'}
-            onInteractionChange={setActivePointerArtwork}
+            onBackgroundClick={clearSelection}
           />
         </Box>
       </Box>
+      <ArtworkPreview
+        artwork={activeSection?.bubbles.find((bubble) => bubble.mediaFile === selectedArtwork) ?? null}
+        onClose={clearSelection}
+      />
     </Box>
   );
 }

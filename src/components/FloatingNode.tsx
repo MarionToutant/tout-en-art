@@ -8,17 +8,15 @@ interface IFloatingNodeProps {
 
 export default function FloatingNode({ item, registerElement }: IFloatingNodeProps) {
   const setElement = useCallback((element: HTMLDivElement | null) => {
-    element?.toggleAttribute('inert', item.isVisible === false);
     registerElement(item.id, element);
-  }, [item.id, item.isVisible, registerElement]);
+  }, [item.id, registerElement]);
 
   return (
     <div
       ref={setElement}
-      className={`floating-node floating-node--${item.kind}${item.isExpanded ? ' floating-node--expanded' : ''}${item.anchor ? ' floating-node--anchored' : ''}${item.isVisible === false ? ' floating-node--hidden' : ''}`}
+      className={`floating-node floating-node--${item.kind}`}
       data-floating-id={item.id}
       role={item.role}
-      aria-hidden={item.isVisible === false}
     >
       {item.content}
     </div>

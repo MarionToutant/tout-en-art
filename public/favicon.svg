@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>TOUT-EN-ART</title>
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#F0F3F8"/>
+  <g transform="translate(32 32) scale(1.15) translate(-32 -32)">
+    <path d="M21.377 47 29.883 21H34.117L42.623 47H40.134L37.906 40.091H26.094L23.866 47ZM26.763 37.937H37.237L32.223 22.411H31.777Z" fill="#111518" stroke="#111518" stroke-linejoin="round" stroke-width="1"/>
+    <path d="M30.629 47V19.486H20.6V17H43.4V19.486H33.371V47Z" fill="#111518" stroke="#111518" stroke-linejoin="miter" stroke-width="1"/>
+  </g>
+</svg>

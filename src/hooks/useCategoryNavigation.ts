@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { sections } from '../data/bubbles';
 
-const categoryBurstDuration = 500;
+const categoryClickDuration = 260;
 
 const sectionTitleToSlug = (title: string) => title
   .normalize('NFD')
@@ -59,7 +59,7 @@ export default function useCategoryNavigation(isMotionReduced: boolean) {
       setActiveSectionIndex(sectionIndex);
       setBurstingSectionIndex(null);
       burstingSectionRef.current = null;
-    }, isMotionReduced ? 0 : categoryBurstDuration);
+    }, isMotionReduced ? 0 : categoryClickDuration);
   }, [isMotionReduced]);
 
   const returnToCategories = useCallback(() => {
@@ -77,7 +77,6 @@ export default function useCategoryNavigation(isMotionReduced: boolean) {
 
   return {
     activeSection,
-    activeSectionIndex,
     burstingSectionIndex,
     openSection,
     returnToCategories,
