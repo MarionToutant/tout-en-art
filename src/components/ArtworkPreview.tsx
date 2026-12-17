@@ -67,6 +67,8 @@ export default function ArtworkPreview({ artwork, onClose }: IArtworkPreviewProp
             src={artwork.mediaFile}
             alt={artwork.title ?? 'Œuvre'}
             draggable={false}
+            decoding="async"
+            fetchPriority="high"
           />
           <figcaption className="artwork-preview__caption">
             {artwork.title ? (
