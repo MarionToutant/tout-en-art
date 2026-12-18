@@ -426,6 +426,16 @@ button {
     padding: 18px max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left));
   }
 
+  .floating-node--category {
+    width: clamp(110px, min(20svh, 24vw), 200px);
+    height: clamp(110px, min(20svh, 24vw), 200px);
+  }
+
+  .floating-node--artwork {
+    width: clamp(110px, min(17.5svh, 22vw), 180px);
+    height: clamp(110px, min(17.5svh, 22vw), 180px);
+  }
+
   .gallery-scene {
     padding: 0;
   }
